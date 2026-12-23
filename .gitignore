@@ -53,3 +53,9 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# dynfetch build output
+/dynfetch
+frames/
+
+__pycache__/

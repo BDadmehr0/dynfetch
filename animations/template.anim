@@ -1,0 +1,45 @@
+# dynfetch animation template
+# ------------------------------------------------------------------
+# Copy this file, replace the frames with your own art, then run:
+#
+#     dynfetch --file my-animation.anim
+#
+# or drop it into one of these directories and select it by name:
+#
+#     ~/.config/dynfetch/animations/my-animation.anim
+#     ./animations/my-animation.anim
+#     dynfetch --logo my-animation
+#
+# Directives (optional, in the "#" header before the first "---"):
+#
+#   name:   animation name (defaults to the file name)
+#   fps:    default frame rate of this animation
+#   ramp:   characters mapped from dark to bright; every character
+#           gets its own color level (gray ramp by default)
+#   colors: explicit color levels, e.g. "90;97" or "cyan;magenta"
+#           (CLI --logo-color-N wins over this directive)
+#
+# Rules:
+#   * a line containing only "---" separates two frames
+#   * frames may have different sizes; dynfetch pads them
+#   * "#" lines are only special before the first "---"
+#   * use --file-raw to ignore this header completely
+# ------------------------------------------------------------------
+# name: template
+# fps: 12
+# ramp: " .:-=+*#%@"
+
+---
+      .:=:
+    .-*#*-.   .
+  .+#@@@@@@#+.
+    .-*#*-.   .
+      .:=:
+
+---
+    .:-=:.
+  :=*#@@#*=:.
+ :=*@@@@@@@@*=:
+ :=*@@@@@@@@*=:
+  :=*#@@#*=:.
+    .:-=:.
