@@ -34,7 +34,11 @@ uninstall:
 	rm -f $(BINDIR)/dynfetch
 	rm -rf $(SHAREDIR)
 
-test: dynfetch
+test: dynfetch test-i18n
 	./tests/smoke.sh
 
-.PHONY: all clean install uninstall test
+# documentation-only check: translations exist and their links resolve
+test-i18n:
+	./scripts/check-translations.sh
+
+.PHONY: all clean install uninstall test test-i18n

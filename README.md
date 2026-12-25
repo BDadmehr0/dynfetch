@@ -7,6 +7,8 @@
 [![Stars](https://img.shields.io/github/stars/BDadmehr0/dynfetch)](https://github.com/BDadmehr0/dynfetch/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/BDadmehr0/dynfetch)](https://github.com/BDadmehr0/dynfetch/commits)
 
+**English** · [فارسی](docs/i18n/README.fa.md) · [Español](docs/i18n/README.es.md) · [简体中文](docs/i18n/README.zh-CN.md) · [Deutsch](docs/i18n/README.de.md) · [Русский](docs/i18n/README.ru.md)
+
 **dynfetch** is a [fastfetch](https://github.com/fastfetch-cli/fastfetch)/[neofetch](https://github.com/dylanaraps/neofetch)-style **system information fetch for Linux**, written in C — with one twist: instead of a static logo or an image, it renders an **animated ASCII logo** next to the usual key/value info list.
 
 No image protocols, no sixel, no kitty graphics, no chafa — just a tiny, dependency-free C binary that plays smooth ASCII animations in your terminal. The current built-in animation is a rotating wireframe **cube**, and you can import your own frame-based ASCII animations with a simple text format.
@@ -14,6 +16,16 @@ No image protocols, no sixel, no kitty graphics, no chafa — just a tiny, depen
 <picture>
   <img src="docs/demo.gif" alt="dynfetch demo: animated ASCII cube next to Linux system information" width="720">
 </picture>
+
+## Translations
+
+- [فارسی](docs/i18n/README.fa.md)
+- [Español](docs/i18n/README.es.md)
+- [简体中文](docs/i18n/README.zh-CN.md)
+- [Deutsch](docs/i18n/README.de.md)
+- [Русский](docs/i18n/README.ru.md)
+
+Translations may lag behind the English README. Want your language here? See the [translation guide](docs/i18n/README.md) — non-English users find the project through these pages.
 
 ## Features
 
@@ -30,6 +42,7 @@ No image protocols, no sixel, no kitty graphics, no chafa — just a tiny, depen
 
 ## Table of contents
 
+- [Translations](#translations)
 - [Installation](#installation)
 - [Quick start](#quick-start)
 - [Logos & animations](#logos--animations)
@@ -487,7 +500,8 @@ Those modules are not implemented yet — see the [roadmap](#roadmap). The modul
 
 ```bash
 make            # build (cc -O2 -std=gnu11 -Wall -Wextra)
-make test       # smoke tests (tests/smoke.sh)
+make test       # smoke tests (tests/smoke.sh) + translation checks
+make test-i18n  # only check docs/i18n (no build needed)
 make install    # PREFIX=/usr/local
 ```
 
@@ -505,10 +519,12 @@ src/
 animations/      import template (shipped with `make install`)
 presets/         example configs
 tests/smoke.sh   CLI/config/import smoke tests
-scripts/         demo GIF recorder
+docs/i18n/       translated READMEs + translation guide
+scripts/         demo GIF recorder, translation checker
 ```
 
 Contributions are welcome — bug reports and PRs via [GitHub Issues](https://github.com/BDadmehr0/dynfetch/issues).
+Translations are a one-file PR: see [`docs/i18n/README.md`](docs/i18n/README.md).
 
 ## License
 
