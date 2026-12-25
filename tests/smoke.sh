@@ -38,7 +38,20 @@ case "$out" in *"$esc"*) fail "--pipe should not emit ANSI codes";; esac
 # still frame
 $DF --pipe --logo-animation-frame 3 >/dev/null || fail "still frame"
 $DF --pipe --logo none | grep -q "os " || fail "--logo none"
-$DF --pipe --logo-type none | grep -q "os " || fail "--logo-type none"
+# key types: "string" prints the key, "none" hides it but keeps the value.
+# Never assert a specific distribution here - CI runners are Ubuntu while a
+# developer machine may be Debian, Arch, ... - so the expected value comes from
+# --json instead of a hardcoded string.
+os_value=$($DF --json | python3 -c 'import json, sys
+print(next(m["result"]["data"] for m in json.load(sys.stdin) if m["type"] == "os"))')
+[ -n "$os_value" ] || fail "key-type: empty os value in JSON"
+
+$DF --pipe --key-type none | grep -qF "$os_value" \
+    || fail "key-type none (value missing)"
+$DF --pipe --key-type none | grep -qE "^[[:space:]]*os[[:space:]]*:" \
+    && fail "key-type none should hide keys" || true
+$DF --pipe --key-type string | grep -qE "^[[:space:]]*os[[:space:]]*:" \
+    || fail "key-type string"
 
 # structure & toggles
 $DF --pipe -s title:os:cpu:memory:break | grep -q "cpu " || fail "-s"
