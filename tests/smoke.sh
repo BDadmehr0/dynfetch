@@ -6,7 +6,10 @@ cd "$(dirname "$0")/.."
 DF=./dynfetch
 fail() { echo "FAIL: $1"; exit 1; }
 
+# Set DYNFETCH_TEST_VERBOSE=1 to trace every command (handy when CI is red).
 [ -n "$DYNFETCH_TEST_VERBOSE" ] && set -x
+
+[ -x "$DF" ] || fail "dynfetch binary not built"
 
 # informational actions
 $DF --version | grep -q "^dynfetch " || fail "--version"
@@ -67,7 +70,20 @@ echo "$j" | python3 -c "import json,sys; json.load(sys.stdin)" \
 # formatting options
 $DF --pipe --percent-type 2 | grep -q "\[" || fail "percent bar"
 $DF --pipe --key-type icon >/dev/null || fail "key-type icon"
-$DF --pipe --key-type none | grep -q "Debian" || fail "key-type none"
+# key types: "string" prints the key, "none" hides it but keeps the value.
+# Never assert a specific distribution here - CI runners are Ubuntu while a
+# developer machine may be Debian, Arch, ... - so the expected value comes from
+# --json instead of a hardcoded string.
+os_value=$($DF --json | python3 -c 'import json, sys
+print(next(m["result"]["data"] for m in json.load(sys.stdin) if m["type"] == "os"))')
+[ -n "$os_value" ] || fail "key-type: empty os value in JSON"
+
+$DF --pipe --key-type none | grep -qF "$os_value" \
+    || fail "key-type none (value missing)"
+$DF --pipe --key-type none | grep -qE "^[[:space:]]*os[[:space:]]*:" \
+    && fail "key-type none should hide keys" || true
+$DF --pipe --key-type string | grep -qE "^[[:space:]]*os[[:space:]]*:" \
+    || fail "key-type string"
 $DF --pipe --separator " = " | grep -q " = " || fail "--separator"
 $DF --pipe --stat | grep -q "ms)" || fail "--stat"
 $DF --pipe --color-keys cyan >/dev/null || fail "--color-keys"
