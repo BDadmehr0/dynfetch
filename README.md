@@ -536,3 +536,8 @@ dynfetch is inspired by [fastfetch](https://github.com/fastfetch-cli/fastfetch) 
 ---
 
 **Keywords:** dynfetch, animated fetch, ASCII animation, system information, system info, fastfetch alternative, neofetch alternative, Linux fetch tool, terminal fetch, C program, command line, sysinfo, cube animation, ASCII art, dotfiles, shell prompt, CLI tool, GNU/Linux
+
+## Troubleshooting
+
+Build, config, animation, colour, or module detection problem? See the [troubleshooting guide](docs/TROUBLESHOOTING.md).
+
