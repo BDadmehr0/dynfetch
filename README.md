@@ -43,6 +43,7 @@ Translations may lag behind the English README. Want your language here? See the
 ## Table of contents
 
 - [Translations](#translations)
+- [Features](#features)
 - [Installation](#installation)
 - [Quick start](#quick-start)
 - [Logos & animations](#logos--animations)
