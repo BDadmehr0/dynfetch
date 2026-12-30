@@ -403,6 +403,7 @@ static bool needs_value(const char *norm)
     static const char *required[] = {
         "structure", "structuredisabled", "logo", "file", "fileraw",
         "color", "dumpframes", "sizemaxprefix", "keytype", "fps", "config",
+        "logopadding",
     };
     for (size_t i = 0; i < sizeof(required) / sizeof(required[0]); i++)
         if (strcmp(norm, required[i]) == 0)
@@ -423,7 +424,8 @@ static bool is_bool_opt(const char *norm)
 /* options that optionally eat a following positional word */
 static bool is_positional_opt(const char *norm)
 {
-    return !strcmp(norm, "help") || !strcmp(norm, "genconfig");
+    return !strcmp(norm, "help") || !strcmp(norm, "genconfig") ||
+           !strcmp(norm, "watch");
 }
 
 /* ------------------------------------------------------------------ */

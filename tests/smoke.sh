@@ -67,6 +67,16 @@ echo "$j" | grep -q '"type": "memory"' || fail "--json missing memory"
 echo "$j" | python3 -c "import json,sys; json.load(sys.stdin)" \
     || fail "--json is not valid JSON"
 
+# Space-separated numeric arguments, including the optional watch interval.
+$DF --config none --watch 3 --gen-config | grep -q '^watch[[:space:]]*3$' \
+    || fail "--watch 3"
+$DF --config none -w --gen-config | grep -q '^watch[[:space:]]*1$' \
+    || fail "-w without an interval"
+padded=$($DF --config none --pipe -s os --logo-animation-frame 1 --logo-padding 2)
+sides=$($DF --config none --pipe -s os --logo-animation-frame 1 \
+    --logo-padding-left 2 --logo-padding-right 2)
+[ -n "$padded" ] && [ "$padded" = "$sides" ] || fail "--logo-padding 2"
+
 # formatting options
 $DF --pipe --percent-type 2 | grep -q "\[" || fail "percent bar"
 $DF --pipe --key-type icon >/dev/null || fail "key-type icon"
